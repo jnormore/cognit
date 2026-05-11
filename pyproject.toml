@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognit"
+version = "0.0.1"
+description = "Personal continually-learning local AI. Encodes memory into LoRA weights, not into inflated prompts. Hybrid Mamba+attention base, OpenAI-compatible HTTP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = [
+    "lora",
+    "personal-ai",
+    "continual-learning",
+    "local-llm",
+    "mamba",
+    "hybrid",
+    "openai-compatible",
+    "zamba2",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.2",
+    "einops>=0.7",
+    "safetensors>=0.4",
+    # transformers ships with tokenizers; required for CLI + tokenizer-based
+    # inference (engine.generate_text, session.prompt). Heavy but standard.
+    "transformers>=4.40",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+data = [
+    # For loading training corpora.
+    "datasets>=2.14",
+]
+server = [
+    # OpenAI-compatible HTTP endpoint (`cognit serve`).
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+]
+
+[project.scripts]
+cognit = "cognit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

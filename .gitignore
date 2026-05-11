@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+
+# Project artifacts
+checkpoints/
+runs/
+data/
+*.pt
+*.safetensors
+*.bin
+bench_tmp/
+
+# Local-only (not shipped publicly)
+research/
+docs/
+.claude/
